@@ -1,0 +1,24 @@
+[Unit]
+Description=Remote Incident Bot MCP Server
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=mcp-incident
+Group=mcp-incident
+SupplementaryGroups=systemd-journal
+WorkingDirectory=/opt/mcp/incident-bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/mcp/incident-bot/.venv/bin/python /opt/mcp/incident-bot/incident_bot.py
+Restart=always
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/mcp/incident-bot/ticket_drafts
+ReadOnlyPaths=/opt/mcp/incident-bot/runbooks /proc /etc/hostname
+
+[Install]
+WantedBy=multi-user.target
