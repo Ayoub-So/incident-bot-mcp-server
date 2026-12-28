@@ -81,7 +81,7 @@ sudo chown -R mcp-incident:mcp-incident /opt/mcp/incident-bot
 ### 2. Configure the `systemd` Service
 Create `/etc/systemd/system/incident-bot.service` (adjust the Python virtualenv path as needed):
 
-see file[incident-bot/incident-bot.service](incident-bot/incident-bot.service)
+See file: [incident-bot.service](./incident-bot.service)
 
 Enable and start the service:
 
