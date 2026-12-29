@@ -7,6 +7,7 @@ Designed to run as a hardened `systemd` service behind a Dockerized Caddy revers
 ---
 
 ## Architecture
+<img width="1344" height="756" alt="incident-bot-mcp-server" src="https://github.com/user-attachments/assets/fcd9ea58-aeb3-4390-974c-6bb2aab0223a" />
 
 ```text
 MCP Client (Claude Desktop / n8n / Custom)
